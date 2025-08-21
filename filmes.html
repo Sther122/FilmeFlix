@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filmes - FilmeFlix</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #111;
+      color: #fff;
+    }
+
+    header {
+      background-color: #000;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 40px 20px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      border-left: 5px solid #f00;
+      padding-left: 10px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .filters label {
+      font-weight: bold;
+      margin-right: 5px;
+    }
+
+    select {
+      padding: 5px;
+      background-color: #222;
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 5px;
+    }
+
+    .movies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .movie-card {
+      width: 200px;
+    }
+
+    .movie-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .movie-card a {
+      text-decoration: none;
+      color: #fff;
+      display: block;
+      margin-top: 5px;
+      text-align: center;
+    }
+
+    footer {
+      background-color: #000;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FilmeFlix</h1>
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="filmes.html">Filmes</a>
+        <a href="lancamentos.html">Lançamentos</a>
+        <a href="series.html">Séries</a>
+        <a href="criticas.html">Críticas</a>
+    </nav>
+  </header>
+
+  <section>
+    <h3 class="section-title">🎞️ Catálogo de Filmes</h3>
+
+    <!-- Filtros -->
+    <div class="filters">
+      <div>
+        <label for="genero">Gênero:</label>
+        <select id="genero">
+          <option value="todos">Todos</option>
+          <option value="acao">Ação</option>
+          <option value="comedia">Comédia</option>
+          <option value="terror">Terror</option>
+          <option value="drama">Drama</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="ano">Ano:</label>
+        <select id="ano">
+          <option value="todos">Todos</option>
+          <option value="2025">2025</option>
+          <option value="2024">2024</option>
+          <option value="2023">2023</option>
+          <option value="2022">2022</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="avaliacao">Avaliação:</label>
+        <select id="avaliacao">
+          <option value="todos">Todas</option>
+          <option value="5">5 estrelas</option>
+          <option value="4">4+ estrelas</option>
+          <option value="3">3+ estrelas</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Lista de Filmes -->
+    <div class="movies" id="listaFilmes">
+      <!-- Filmes serão inseridos via JS -->
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 FilmeFlix - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    const filmes = [
+      { titulo: "Oppenheimer", genero: "drama", ano: "2023", avaliacao: 5, imagem: "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg41WeLMuJ68gWfok35LjK3oVKlfVD4kwYV8_ZTUOAbL9ZBPCfTL7vz-0IkmUOdPA45Z7xP63uDoAz8kRW9UPDaoZayfVU6JvDZbApsz0B9PODKgVd3ZFBO4rJdVPhcswDJEgtfSzKxLiEuVP27J2JJSAGT7-yMNDTjaynOhxqyIcxGZ_laROnzpyWQyg/s800/oppnhmr02.jpg"
+      , link: "filme.html" },
+      { titulo: "Barbie", genero: "comedia", ano: "2023", avaliacao: 4, imagem: "https://th.bing.com/th/id/R.daaea747ef15ff359234c56d06f7ca7a?rik=ctmGrYV0SzyIXA&riu=http%3a%2f%2fcineacessivel.com.br%2fuploads%2fmovies%2fbarbie1684419321.jpg&ehk=9IS%2bNjxCzDzkFttwjx0MGe%2f5ti9gHXkrhMCLVO6ief0%3d&risl=&pid=ImgRaw&r=0"
+      , link: "filme.html" },
+      { titulo: "A Freira 2", genero: "terror", ano: "2023", avaliacao: 3, imagem: "https://cinemococa.com.br/storage/2023/08/a-freira-2-poster-nacional.jpg", link: "filme.html" },
+      { titulo: "Top Gun: Maverick", genero: "acao", ano: "2022", avaliacao: 5, imagem: "https://th.bing.com/th/id/R.39bb945892b93806279d9a32b0655a12?rik=%2fb8P40iPozGPrQ&pid=ImgRaw&r=0", link: "filme.html" },
+      { titulo: "Tudo em Todo Lugar...", genero: "acao", ano: "2022", avaliacao: 4, imagem: "https://tse1.mm.bing.net/th/id/OIP.BN34nL2uVbqE978cjXZhpAHaK4?r=0&rs=1&pid=ImgDetMain&o=7&rm=3", link: "filme.html" }
+    ];
+
+    function renderFilmes() {
+      const genero = document.getElementById("genero").value;
+      const ano = document.getElementById("ano").value;
+      const avaliacao = parseInt(document.getElementById("avaliacao").value) || 0;
+
+      const lista = document.getElementById("listaFilmes");
+      lista.innerHTML = "";
+
+      const filtrados = filmes.filter(filme => {
+        return (genero === "todos" || filme.genero === genero) &&
+               (ano === "todos" || filme.ano === ano) &&
+               (avaliacao === 0 || filme.avaliacao >= avaliacao);  
+      });
+
+      if (filtrados.length === 0) {
+        lista.innerHTML = "<p>Nenhum filme encontrado com os filtros selecionados.</p>";
+      }
+
+      filtrados.forEach(filme => {
+        const card = `
+          <div class="movie-card">
+            <a href="${filme.link}">
+              <img src="${filme.imagem}" alt="${filme.titulo}" />
+              <a href="${filme.link}">${filme.titulo}</a>
+            </a>
+          </div>
+        `;
+        lista.innerHTML += card;
+      });
+    }
+
+    document.getElementById("genero").addEventListener("change", renderFilmes);
+    document.getElementById("ano").addEventListener("change", renderFilmes);
+    document.getElementById("avaliacao").addEventListener("change", renderFilmes);
+
+    window.onload = renderFilmes;
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Séries - FilmeFlix</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: #111;
+      color: #fff;
+    }
+
+    header {
+      background-color: #000;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+    }
+
+    section {
+      padding: 40px 20px;
+    }
+
+    .section-title {
+      font-size: 24px;
+      margin-bottom: 20px;
+      border-left: 5px solid #f00;
+      padding-left: 10px;
+    }
+
+    .filters {
+      margin-bottom: 30px;
+    }
+
+    select {
+      padding: 5px;
+      background-color: #222;
+      color: #fff;
+      border: 1px solid #555;
+      border-radius: 5px;
+    }
+
+    .series-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .serie-card {
+      width: 200px;
+    }
+
+    .serie-card img {
+      width: 100%;
+      border-radius: 10px;
+    }
+
+    .temporadas {
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    footer {
+      background-color: #000;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>FilmeFlix</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="filmes.html">Filmes</a>
+      <a href="lancamentos.html">Lançamentos</a>
+      <a href="series.html">Séries</a>
+      <a href="criticas.html">Críticas</a>
+    </nav>
+  </header>
+
+  <section>
+    <h3 class="section-title">📺 Séries para maratonar</h3>
+
+    <div class="filters">
+      <label for="genero">Filtrar por Gênero:</label>
+      <select id="genero">
+        <option value="todos">Todos</option>
+        <option value="drama">Drama</option>
+        <option value="ficcao">Ficção Científica</option>
+        <option value="comedia">Comédia</option>
+        <option value="terror">Terror</option>
+      </select>
+    </div>
+
+    <div class="series-container" id="listaSeries">
+      <!-- Séries vão aparecer aqui -->
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 FilmeFlix - Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    const series = [
+      { titulo: "Stranger Things", genero: "ficcao", temporadas: 4, imagem: "https://th.bing.com/th/id/R.5ced740212ba4b7404cd633b011f682b?rik=RanCvfApfTEzmA&riu=http%3a%2f%2fwww.kylelambert.com%2fgallery%2fstranger-things-season-4-vol-1-poster%2fimages%2fstranger-things-4-poster-by-kyle-lambert.jpg&ehk=aqvBltY4Z5%2fNLJKhkn17%2fhsgwBPp%2bRLLEpheUPM%2bDSE%3d&risl=&pid=ImgRaw&r=0"
+
+       },
+      { titulo: "The Office", genero: "comedia", temporadas: 9, imagem: "https://image.tmdb.org/t/p/original/8Nd0maUOvwwup1NXIKyEkYh2t4i.jpg" },
+      { titulo: "Breaking Bad", genero: "drama", temporadas: 5, imagem: "https://seasonpub.com/wp-content/uploads/2017/07/Breaking-Bad-1.jpg" },
+      { titulo: "American Horror Story", genero: "terror", temporadas: 10, imagem: "https://th.bing.com/th/id/R.899df2c78bef1fcc1231ad79ab26d648?rik=vvjVUoGFMoOLzw&riu=http%3a%2f%2fimages5.fanpop.com%2fimage%2fphotos%2f24800000%2fAmerican-Horror-Story-Season-1-New-Promotional-Poster-american-horror-story-24824740-1125-1500.jpg&ehk=Z2tmfd3WxlOgcVy8KBKVZNj9Zr0rj6g0J4LnDUHYxD0%3d&risl=&pid=ImgRaw&r=0"
+        
+       }
+    ];
+
+    function renderSeries() {
+      const genero = document.getElementById("genero").value;
+      const container = document.getElementById("listaSeries");
+      container.innerHTML = "";
+
+      const filtradas = series.filter(s => genero === "todos" || s.genero === genero);
+
+      if (filtradas.length === 0) {
+        container.innerHTML = "<p>Nenhuma série encontrada.</p>";
+      }
+
+      filtradas.forEach(s => {
+        container.innerHTML += `
+          <div class="serie-card">
+            <img src="${s.imagem}" alt="${s.titulo}" />
+            <p>${s.titulo}</p>
+            <div class="temporadas">${s.temporadas} temporada(s)</div>
+          </div>
+        `;
+      });
+    }
+
+    document.getElementById("genero").addEventListener("change", renderSeries);
+    window.onload = renderSeries;
+  </script>
+
+</body>
+</html>
